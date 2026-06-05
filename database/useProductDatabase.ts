@@ -30,38 +30,31 @@ export function useProductDatabase() {
         }
     }
 
-    async function searchByName(name: string){
-        try {
-            const query = "SELECT * FROM products WHERE name LIKE ?"
+  async function searchByName(name: string) {
+    const query =
+        "SELECT * FROM products WHERE nome LIKE ?";
 
-            const response = await database.getAllAsync<ProductDatabase>(query, `%${name}%`)
+    return await database.getAllAsync<ProductDatabase>(
+        query,
+        `%${name}%`
+    );
+}
 
-            return response 
-        } catch (error) {
-            throw error;
-            
-        }
+async function update(data: ProductDatabase) {
+    const statement = await database.prepareAsync(
+        "UPDATE products SET nome = $nome, quantity = $quantity WHERE id = $id"
+    );
+
+    try {
+        await statement.executeAsync({
+            $id: data.id,
+            $nome: data.nome,
+            $quantity: data.quantity,
+        });
+    } finally {
+        await statement.finalizeAsync();
     }
-
-    async function update (data: ProductDatabase){
-        const statement = await database.prepareAsync(
-            "UPDATE products SET name = $name, quantity = $quantity WHERE id = $id",
-        );
-
-        try{
-            await statement.executeAsync({
-                $id: data.id,
-                $nome: data.nome,
-                $quantity: data.quantity,
-            })
-            
-        } catch (error){
-            throw error;
-        } finally{
-            await statement.finalizeAsync();
-        }
-    }
-
+}
     async function remove (id: number){
         try {
             await database.execAsync('DELETE FROM products WHERE id = ' + id)

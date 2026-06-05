@@ -3,8 +3,8 @@ import {  MaterialIcons } from "@expo/vector-icons";
 
  type Props = PressableProps & {
     data:{
-        name: String
-        quantity: Number
+        name: string
+        quantity: number
     }
 
     onDelete: () => void
@@ -15,7 +15,7 @@ import {  MaterialIcons } from "@expo/vector-icons";
 export function Products({ data, onDelete, onOpen, ...rest}: Props){
     return <Pressable 
     style={{
-        backgroundColor: "#fff", 
+        backgroundColor: "#fff",
         padding: 24, 
         borderRadius: 5, 
         gap: 12, 
@@ -24,7 +24,7 @@ export function Products({ data, onDelete, onOpen, ...rest}: Props){
         {...rest}>
 
         <Text style={{flex: 1}}> 
-            (data.quantity) - (data.name)
+            {data.quantity} - {data.name}
         </Text>
 
     <TouchableOpacity onPress={onDelete}>
